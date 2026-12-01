@@ -59,8 +59,45 @@ export const DESK_ITEMS = [
         layer: 30,
         hitbox: {top: '61.37%', left: '24.36%', width: '16.58%', height: '17.88%'},
         pageData: {
-            title: 'design minis - coming soon!',
-        }
+            title: 'design minis',
+            items: [
+                {
+                    image: asset('weatherWidget.mp4'),
+                    name: 'weather widget',
+                    tag: 'product design + development',
+                    description: 'a stylish twist to boring mobile weather apps. a technologically universal desktop app designed with hand-drawn animations, including: live local temperature, date, conditions, and adjusting backgrounds. built with electron',
+                    link: 'https://github.com/Briann-a/weather-widget',
+                },
+                {
+                    image: asset('mrgoose.png'),
+                    name: 'mr. goose @JAMHacks',
+                    tag: 'frontend development',
+                    description: 'a coding companion built directly into VSCode. Experience a more engaging developer environment alongside our animated goose coach. Navigate the technical learning curve with generated questions, real-time error correction, and project-specific chatbot',
+                    link: 'https://github.com/Briann-a/jamhacks-2025',
+                },
+                {
+                    image: asset('agrowtech.mp4'),
+                    name: 'agrowtech @Samsung Challenge',
+                    tag: 'product design + design sprint',
+                    description: 'smart-farming system connecting irrigation sensors to mobile apps. Won Samsung challenge regional finalist, YRDSB Applause award, and featured in 3 articles',
+                    link: 'https://www2.yrdsb.ca/students-unionville-hs-recognized-development-innovative-agricultural-tech-company',
+                },
+                {
+                    image: asset('amojistudios.mp4'),
+                    name: 'products @amojistudios',
+                    tag: 'entrepreneurship + product design',
+                    description: 'a global design company built by youth for all, offering custom stickers, prints, and more ($3000 sold)',
+                    link: 'https://www.etsy.com/shop/AmojiStudios',
+                },
+                {
+                    image: asset('growyourflow.mp4'),
+                    name: 'grow your flow @deltahacks',
+                    tag: 'design sprint',
+                    description: 'automated virtual exercise programs and planning, allowing seniors and youth without access to classes to stay active anywhere',
+                    link: 'https://devpost.com/software/grow-your-flow',
+                },
+            ],
+        },
     },
 
     {
@@ -92,6 +129,7 @@ export const DESK_ITEMS = [
                 {
                     name: 'lets link!',
                     description: 'im always excited to meet new people, learn about their careers, passions, and down to get together and explore something new!',
+                    galleryLayout: 'photo-stickers',
                     gallery: [
                         {src: asset('brianna.jpg'), alt: 'brianna', rotate: '-rotate-3'},
                         {src: asset('miffy.png'), alt: 'miffy', rotate: 'rotate-2'},
@@ -115,16 +153,21 @@ export const DESK_ITEMS = [
                     name: 'community',
                     galleryLayout: 'row',
                     gallery: [
-                        {src: asset('deca.mp4'), alt: 'deca'},
-                        {src: asset('keyclub.png'), alt: 'keyclub'},
+                        {src: asset('deca.mp4'), alt: 'deca', caption: 'executive @deca'},
+                        {src: asset('keyclub.png'), alt: 'keyclub', caption: 'president @keyclub'},
                     ],
                 },
                 {
-                    name: 'traditional arts',
-                    galleryLayout: 'row',
+                    name: 'travel sketches',
+                    galleryLayout: 'grid-3',
+                    captionFont: 'regular',
                     gallery: [
-                        {src: asset('paint1.jpg'), alt: 'paint1'},
-                        {src: asset('paint2.png'), alt: 'paint2'},
+                        {src: asset('church.png'), alt: 'paint1', caption: '@saint-chapelle, paris'},
+                        {src: asset('garden.png'), alt: 'paint2', caption: '@palais du luxembourg, paris'},
+                        {src: asset('mountain.png'), alt: 'paint2', caption: '@innvikfjorden, norway'},
+                        {src: asset('tea.png'), alt: 'paint2', caption: '@wolseley piccadilly, london'},
+                        {src: asset('sunset.png'), alt: 'paint2', caption: '@montmartre, paris'},
+                        {src: asset('building.png'), alt: 'paint2', caption: '@notre-dame, paris'},
                     ],
                 },
             ],
@@ -142,6 +185,7 @@ export const DESK_ITEMS = [
             galleryLayout: 'grid-3',
             gallery: [
                 {src: asset('lastlecture.png'), alt: 'last lecture', caption: ';;;;'},
+                {src: asset('wewereliars.jpeg'), alt: 'we were liars', caption: ';;;;'},
                 {src: asset('strangebuildings.png'), alt: 'strange buildings', caption: ';;;;'},
                 {src: asset('letthem.jpg'), alt: 'let them', caption: ';;;'},
                 {src: asset('atomichabits.jpg'), alt: 'atomic habits', caption: ';;;'},
