@@ -11,7 +11,6 @@ function Media({ src, alt = '', className = '' }) {
                 loop
                 muted
                 playsInline
-                controls
                 className={className}
             />
         );

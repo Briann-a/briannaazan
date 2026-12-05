@@ -88,6 +88,47 @@
   pointer-events: none;
 }
 
+.contact-links {
+  position: absolute;
+  top: clamp(0.75rem, 2vh, 1.5rem);
+  right: clamp(0.75rem, 3vw, 2rem);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 5vw, 2rem);
+}
+
+.contact-link {
+  position: relative;
+  display: grid;
+  width: clamp(1rem, 3vw, 1.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.375rem;
+  transition: transform 150ms ease;
+}
+
+.contact-link[href]:hover {
+  transform: translateY(-2px);
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid #6b8f86;
+  outline-offset: 3px;
+}
+
+.contact-link img {
+  position: absolute;
+  top: 80%;
+  left: 90%;
+  display: block;
+  width: 260%;
+  max-width: none;
+  height: auto;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
 .desk-scene {
   position: relative;
   width: min(100vw, 129.4118dvh); /* 100% viewport width, no horizontal overflow, 129.41dvh = from aspect ratio * 100dvh -> hit top to bottom screen */

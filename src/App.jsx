@@ -4,6 +4,12 @@ import {DigitalClock} from './components/digitalClock';
 import {SketchPage} from './components/sketchPage';
 import {asset} from './assets';
 
+const CONTACT_LINKS = [
+  {label: 'LinkedIn', href: 'https://www.linkedin.com/in/brianna-azan-b71104307/', icon: asset('linkedin.png')},
+  {label: 'brianna.azan@gmail.com', href: 'mailto:brianna.azan@gmail.com', icon: asset('mail.png')},
+  {label: 'GitHub', href: 'https://github.com/Briann-a', icon: asset('git.png')},
+];
+
 export default function App() {
   const [isLampOn, setIsLampOn] = useState(true); //track lamp state
   const [activePage, setActivePage] = useState(null); //see desk only, no interactive screens
@@ -19,6 +25,22 @@ export default function App() {
           desk.
         </h1>
       </header>
+
+      <nav className="contact-links" aria-label="Contact links">
+        {CONTACT_LINKS.map(({label, href, icon}) => (
+          <a
+            key={label}
+            className="contact-link"
+            href={href || undefined}
+            aria-label={label}
+            title={label}
+            target={href && !href.startsWith('mailto:') ? '_blank' : undefined}
+            rel={href && !href.startsWith('mailto:') ? 'noreferrer' : undefined}
+          >
+            <img src={icon} alt="" aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
 
       <div className="desk-scene">
         <img
