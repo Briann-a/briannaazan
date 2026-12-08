@@ -78,6 +78,38 @@
   overflow: hidden;
 }
 
+.intro-hint {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 90;
+  max-width: calc(100vw - 2rem);
+  padding: 0.4rem 1.1rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid #84807e;
+  border-radius: 1.25rem 1rem 1.35rem 0.9rem;
+  background: rgb(255 255 255 / 96%);
+  color: #1c1917;
+  font-family: 'myHandwriting', cursive, sans-serif;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
+  pointer-events: none;
+  animation: intro-hint-fade 500ms ease 10s forwards;
+}
+
+@keyframes intro-hint-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hint {
+    animation-duration: 1ms;
+  }
+}
+
 .desk-scene-title {
   position: absolute;
   top: clamp(0.75rem, 2vh, 1.5rem); /* min. 0.75rem, preferred 2% viewport height, max. 1.5rem */
@@ -127,6 +159,24 @@
   height: auto;
   object-fit: contain;
   transform: translate(-50%, -50%);
+}
+
+@media (max-width: 640px) {
+  .desk-scene-title {
+    top: 2rem;
+  }
+
+  .contact-links {
+    top: 7rem;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .contact-link img {
+    top: 50%;
+    left: 50%;
+  }
 }
 
 .desk-scene {

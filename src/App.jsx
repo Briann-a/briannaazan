@@ -18,6 +18,11 @@ export default function App() {
 
   return (
     <main className="scene-viewport">
+      <div className="intro-hint" role="status">
+        welcome!
+        <br />interact with colored items and icons...
+      </div>
+
       <header className="desk-scene-title">
         <h1 className="font-title boil-item text-3xl sm:text-4xl md:text-5xl tracking-wide">
           Brianna's

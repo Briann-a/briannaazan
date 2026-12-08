@@ -149,7 +149,7 @@ export function SketchPage({ pageData, onClose }) {
                     {(pageData.items || []).map((item, index) => (
                         <article
                             key={`${item.name || 'item'}-${index}`}
-                            className={`flex w-full flex-col gap-3 ${
+                            className={`flex w-full flex-col gap-0.5 ${
                                 item.image
                                     ? 'mx-auto max-w-xl items-start text-left'
                                     : 'items-center text-center'
@@ -197,7 +197,7 @@ export function SketchPage({ pageData, onClose }) {
                             )}
 
                             {item.description && (
-                                <p className="mt-1 max-w-3xl text-xl md:text-4xl leading-relaxed text-stone-700">
+                                <p className="mt-1 max-w-3xl text-xl md:text-3xl leading-relaxed text-stone-700">
                                     {item.description}
                                 </p>
                             )}
