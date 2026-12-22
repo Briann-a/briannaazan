@@ -19,6 +19,46 @@ function Media({ src, alt = '', className = '' }) {
     return <img src={src} alt={alt} className={className} />;
 }
 
+function RichBullet({ bullet }) {
+    if (typeof bullet === 'string') return bullet;
+
+    const { text, bold, underline } = bullet;
+    const boldStart = bold ? text.indexOf(bold) : -1;
+    const underlineText = underline === true ? bold : underline;
+    const underlineStart = underlineText ? text.indexOf(underlineText) : -1;
+    const underlineEnd = underlineStart === -1 ? -1 : underlineStart + underlineText.length;
+
+    if (boldStart === -1 && underlineStart === -1) return text;
+
+    const boundaries = new Set([0, text.length]);
+    if (boldStart !== -1) {
+        boundaries.add(boldStart);
+        boundaries.add(boldStart + bold.length);
+    }
+    if (underlineStart !== -1) {
+        boundaries.add(underlineStart);
+        boundaries.add(underlineEnd);
+    }
+
+    const offsets = [...boundaries].sort((a, b) => a - b);
+
+    return (
+        offsets.slice(0, -1).map((start, index) => {
+            const end = offsets[index + 1];
+            const segment = text.slice(start, end);
+            const isBold = boldStart !== -1 && start >= boldStart && end <= boldStart + bold.length;
+            const isUnderline = underlineStart !== -1 && start >= underlineStart && end <= underlineEnd;
+            const content = isBold ? <strong className="font-bold">{segment}</strong> : segment;
+
+            return isUnderline ? (
+                <span key={start} className="drawn-underline">
+                    {content}
+                </span>
+            ) : <span key={start}>{content}</span>;
+        })
+    );
+}
+
 function Gallery({ gallery, layout, captionFont = 'title' }) {
     if (!gallery?.length) return null;
 
@@ -205,7 +245,9 @@ export function SketchPage({ pageData, onClose }) {
                             {item.bullets && (
                                 <ul className="mt-2 list-disc space-y-3 pl-6 text-left text-xl md:text-2xl leading-relaxed text-stone-700">
                                     {item.bullets.map((bullet, bulletIndex) => (
-                                        <li key={`${bullet}-${bulletIndex}`}>{bullet}</li>
+                                        <li key={`${typeof bullet === 'string' ? bullet : bullet.text}-${bulletIndex}`}>
+                                            <RichBullet bullet={bullet} />
+                                        </li>
                                     ))}
                                 </ul>
                             )}

@@ -14,6 +14,13 @@ export const DESK_ITEMS = [
             title: 'selected projects',
             items: [
                 {
+                    image: asset('hydroponic.mp4'),
+                    name: 'automatic hydroponic system',
+                    tag: 'development + system design',
+                    description: 'a fully automated hydroponic system monitoring and displaying live pH and TDS values with controlled nutrient dispensing, balancing, mixing, and transfer communicated with an Arduino MEGA and code control in C++. All parts 3D printed and designed in Fusion.',
+                    link: 'https://github.com/Briann-a/hydroponicSystem',
+                },
+                {
                     image: asset('photobooth.png'),
                     name: 'photobooth',
                     tag: 'product design + development',
@@ -92,17 +99,17 @@ export const DESK_ITEMS = [
                 {
                     name: 'currently:',
                     bullets: [
-                        'researching grip haptic force designs for prosethetics @Queens Biomedical Innovation Team (QBIT)',
-                        'experimenting with electron apps',
-                        'developing a fully automated hydroponic system',
-                        '1 of 25 chancellors scholar @queens university!',
-                        'training for a marathon'
+                        { text: 'researching grip haptic force designs for prosethetics @Queens Biomedical Innovation Team (QBIT)', bold: '@Queens Biomedical Innovation Team (QBIT)', underline: true },
+                        { text: 'experimenting with electron apps' },
+                        { text: 'developing a fully automated hydroponic system' },
+                        { text: '1 of 25 chancellors scholar @queens university!', bold: '1 of 25 chancellors scholar', underline: true },
+                        { text: 'training for a marathon' }
                     ]
                 },
                 {
                     name: 'previously:',
                     bullets: [
-                        'designed products, content, and websites @aihealth, @deca, @medicine4youth'
+                        { text: 'designed products, content, and websites @aihealth, @deca, @medicine4youth', bold: '@aihealth, @deca, @medicine4youth', underline: true },
                     ]
                 },
                 {
@@ -163,6 +170,7 @@ export const DESK_ITEMS = [
             title: 'bookshelf',
             galleryLayout: 'grid-3',
             gallery: [
+                {src: asset('almond.jpg'), alt: 'almond', caption: ';;;;'},
                 {src: asset('lastlecture.png'), alt: 'last lecture', caption: ';;;;'},
                 {src: asset('wewereliars.jpeg'), alt: 'we were liars', caption: ';;;;'},
                 {src: asset('strangebuildings.png'), alt: 'strange buildings', caption: ';;;;'},
