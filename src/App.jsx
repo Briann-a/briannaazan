@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useLayoutEffect, useRef, useState} from 'react';
 import {DESK_ITEMS} from './data/portfolioData';
 import {DigitalClock} from './components/digitalClock';
 import {SketchPage} from './components/sketchPage';
@@ -11,10 +11,18 @@ const CONTACT_LINKS = [
 ];
 
 export default function App() {
+  const deskViewportRef = useRef(null);
   const [isLampOn, setIsLampOn] = useState(true); //track lamp state
   const [activePage, setActivePage] = useState(null); //see desk only, no interactive screens
   const [hoveredItem, setHoveredItem] = useState(null); //for all other items, hover for scale transition
   const [isLampHovered, setIsLampHovered] = useState(false); //special for lamp, toggle on/off
+
+  useLayoutEffect(() => {
+    const viewport = deskViewportRef.current;
+    if (!viewport || !window.matchMedia('(max-width: 640px)').matches) return;
+
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+  }, []);
 
   return (
     <main className="scene-viewport">
@@ -47,6 +55,7 @@ export default function App() {
         ))}
       </nav>
 
+      <div ref={deskViewportRef} className="desk-pan-viewport">
       <div className="desk-scene">
         <img
           src={asset('desk-bg.png')}
@@ -118,6 +127,7 @@ export default function App() {
             className="desk-scene-hitbox cursor-pointer"
           />
         ))}
+      </div>
       </div>
 
       {/* full screen popup page (for interactives) */}

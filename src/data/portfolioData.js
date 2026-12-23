@@ -194,7 +194,7 @@ export const DESK_ITEMS = [
             title: 'fuel for my ambitions',
             image: asset('drinkbuild.png'),
             imageWidth: '4000px',
-            imageMarginTop: '-2rem',
+            imageMarginTop: '-6rem',
             subtitle: 'heytea inspired. bloom a close second',
         },
     },

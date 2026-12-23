@@ -160,7 +160,7 @@ export function SketchPage({ pageData, onClose }) {
 
                 <main className="sketch-page-body">
                 <header className="mb-12 border-b-2 border-dashed border-stone-400 pb-6">
-                    <h1 className="break-words text-5xl leading-tight sm:text-6xl md:text-7xl lg:text-8xl tracking-tight">
+                    <h1 className="break-words text-4xl leading-tight sm:text-5xl md:text-6xl lg:text-7xl tracking-tight">
                         {pageData.title}
                     </h1>
                     {pageData.subtitle && (
@@ -171,14 +171,16 @@ export function SketchPage({ pageData, onClose }) {
                 </header>
 
                 {pageData.image && (
-                    <div className="mx-auto mb-12 flex h-[min(70vh,40rem)] w-full max-w-3xl items-center justify-center overflow-hidden sketch-icon-frame">
+                    <div
+                        className="mx-auto mb-12 flex h-[min(70vh,40rem)] w-full max-w-3xl items-center justify-center overflow-hidden sketch-icon-frame"
+                        style={{ marginTop: pageData.imageMarginTop || undefined }}
+                    >
                         <Media
                             src={pageData.image}
                             alt={pageData.title}
                             style={{
                                 width: pageData.imageWidth || undefined,
                                 maxWidth: '100%',
-                                marginTop: pageData.imageMarginTop || undefined,
                             }}
                             className="h-auto object-contain"
                         />

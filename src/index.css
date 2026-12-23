@@ -76,13 +76,14 @@
   display: flex;
   justify-content: flex-end;
   padding: clamp(1rem, 3vw, 2rem);
+  padding-bottom: 0;
 }
 
 .sketch-page-body {
   width: 100%;
   max-width: 56rem;
   margin-inline: auto;
-  padding: 1rem clamp(1rem, 4vw, 2rem) 4rem;
+  padding: 0.5rem clamp(1rem, 4vw, 2rem) 4rem;
 }
 
 .sketch-page-body > header { /* align title center */
@@ -202,11 +203,39 @@
   }
 }
 
+.desk-pan-viewport {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
 .desk-scene {
   position: relative;
   width: min(100vw, 129.4118dvh); /* 100% viewport width, no horizontal overflow, 129.41dvh = from aspect ratio * 100dvh -> hit top to bottom screen */
   aspect-ratio: 22 / 17; /* locks height/width proportions of desk scene to be 22:17 always, no stretching */
   isolation: isolate; /* self-contained stacking for layers in desk (keep interactive items clickable without leaking sketchPage */
+}
+
+@media (max-width: 640px) {
+  .desk-pan-viewport {
+    width: 100vw;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+  }
+
+  .desk-pan-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .desk-scene {
+    width: min(170vw, 113.882dvh);
+    flex: none;
+  }
 }
 
 .desk-scene-layer {
