@@ -165,7 +165,7 @@ export function SketchPage({ pageData, onClose }) {
                     </h1>
                     {pageData.subtitle && (
                         <p className="mt-4 text-2xl leading-relaxed md:text-3xl text-stone-600">
-                            {pageData.subtitle}
+                            <RichBullet bullet={pageData.subtitle} />
                         </p>
                     )}
                 </header>

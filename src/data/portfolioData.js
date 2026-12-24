@@ -94,7 +94,7 @@ export const DESK_ITEMS = [
         hitbox: {top: '27.57%', left: '30.27%', width: '10.06%', height: '6.55%'},
         pageData: {
             title: 'nice to meet you!',
-            subtitle: 'im always looking for new projects to make and learn from, things that bring something new to what we never thought could change. I study computer engineering at queens university, love to run, read, play volleyball, and work in all sorts of cafes on the side',
+            subtitle: { text: 'im always looking for new projects to make and learn from, things that bring something new to what we never thought could change. I study computer engineering at queens university, love to run, read, play volleyball, and work in all sorts of cafes on the side', bold: 'computer engineering at queens university', underline: true },
             items: [
                 {
                     name: 'currently:',

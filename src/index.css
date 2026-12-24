@@ -268,7 +268,7 @@
   width: 9%;
   transform: translate(-50%, -50%);
   color: black;
-  font-size: clamp(0.74rem, 2.3vw, 1.9rem);
+  font-size: clamp(1rem, 2.5vw, 2rem);
   font-weight: 500;
   letter-spacing: 0.08em;
   text-align: center;
